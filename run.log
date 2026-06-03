@@ -1,0 +1,53 @@
+2026-06-03 10:26:19,815 - INFO - Job started
+2026-06-03 10:26:19,816 - INFO - Config validated: seed=42, window=5, version=v1
+2026-06-03 10:26:19,817 - ERROR - Input file not found
+Traceback (most recent call last):
+  File "C:\Users\Dell\Desktop\mlops- task\run.py", line 76, in main
+    df = pd.read_csv(args.input)
+  File "C:\Users\Dell\AppData\Roaming\Python\Python313\site-packages\pandas\io\parsers\readers.py", line 873, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "C:\Users\Dell\AppData\Roaming\Python\Python313\site-packages\pandas\io\parsers\readers.py", line 300, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "C:\Users\Dell\AppData\Roaming\Python\Python313\site-packages\pandas\io\parsers\readers.py", line 1645, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Dell\AppData\Roaming\Python\Python313\site-packages\pandas\io\parsers\readers.py", line 1904, in _make_engine
+    self.handles = get_handle(
+                   ~~~~~~~~~~^
+        f,
+        ^^
+    ...<6 lines>...
+        storage_options=self.options.get("storage_options", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Dell\AppData\Roaming\Python\Python313\site-packages\pandas\io\common.py", line 930, in get_handle
+    handle = open(
+        handle,
+    ...<3 lines>...
+        newline="",
+    )
+FileNotFoundError: [Errno 2] No such file or directory: 'data.csv'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Dell\Desktop\mlops- task\run.py", line 78, in main
+    raise ValueError("Input file not found")
+ValueError: Input file not found
+2026-06-03 10:32:32,914 - INFO - Job started
+2026-06-03 10:32:32,916 - INFO - Config validated: seed=42, window=5, version=v1
+2026-06-03 10:32:32,928 - INFO - Rows loaded: 10
+2026-06-03 10:32:32,928 - INFO - Computing rolling mean
+2026-06-03 10:32:32,933 - INFO - Generating signals
+2026-06-03 10:32:32,954 - INFO - Metrics generated
+2026-06-03 10:32:32,954 - INFO - {'version': 'v1', 'rows_processed': 10, 'metric': 'signal_rate', 'value': 1.0, 'latency_ms': 39, 'seed': 42, 'status': 'success'}
+2026-06-03 10:32:32,955 - INFO - Job completed successfully
+2026-06-03 11:39:42,831 - INFO - Job started
+2026-06-03 11:39:42,832 - INFO - Config validated: seed=42, window=5, version=v1
+2026-06-03 11:39:42,851 - INFO - Rows loaded: 10000
+2026-06-03 11:39:42,851 - INFO - Computing rolling mean
+2026-06-03 11:39:42,855 - INFO - Generating signals
+2026-06-03 11:39:42,862 - INFO - Metrics generated
+2026-06-03 11:39:42,862 - INFO - {'version': 'v1', 'rows_processed': 10000, 'metric': 'signal_rate', 'value': 0.4991, 'latency_ms': 30, 'seed': 42, 'status': 'success'}
+2026-06-03 11:39:42,862 - INFO - Job completed successfully
